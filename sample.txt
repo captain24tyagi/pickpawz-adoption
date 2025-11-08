@@ -1,0 +1,210 @@
+
+
+import React from 'react';
+import { Card, Divider } from 'antd';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faUser, faHome, faPaw, faBriefcase, faPeopleRoof, faMapLocationDot,
+  faCircleCheck, faInfoCircle, faQuestionCircle, faSyringe, faPhoneAlt
+} from '@fortawesome/free-solid-svg-icons';
+
+const sampleAdopterData = {
+  name: 'Sarthak Tyagi',
+  age: 26,
+  occupation: 'Software Engineer',
+  workingHours: '9am - 6pm',
+  family: 'Yes, 4 members. No one allergic.',
+  homeType: 'Apartment',
+  outdoorSpace: 'Balcony & Terrace',
+  pastPetExperience: 'Yes',
+  petExpensePreparedness: 'Yes',
+  petSize: 'Medium',
+  breedPref: 'No preference',
+  relocationPlan: 'Will take pet along',
+  petStayLocation: 'Living Room',
+  spayNeuter: 'Yes',
+  homeVisitsAgree: 'Yes',
+  reasonToAdopt: 'I love pets and want to give one a forever home.',
+  otherPets: '1 dog',
+  petCareKnowledge: 'Aware of basic needs & costs',
+  vaccineWillingness: 'Yes',
+  emergencyContact: 'Rohit Tyagi - 99999XXXXX',
+  caretakerInAbsence: 'Mother',
+  location: 'Noida, UP',
+  photos: [
+    'src/images/IMG_3588.JPG',
+    '/src/images/IMG_3582.JPG',
+  ],
+  video: '/src/videos/house.mp4',
+  profilePic: '/src/images/IMG_3582.JPG'
+};
+
+const ViewAdopterProfile: React.FC = () => {
+  const data = sampleAdopterData;
+
+  return (
+    <div className="min-h-screen font-poppins bg-[#fefefe] p-4 md:p-8">
+      <Card className="max-w-full mx-auto shadow-xl rounded-3xl p-6 lg:p-10">
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Left Side: Photos & Video */}
+          <div className="lg:w-1/3 flex flex-col gap-6">
+            {/* Profile Photo */}
+            <img
+              src={data.profilePic}
+              alt="Profile"
+              className="rounded-xl w-full h-72 object-cover"
+            />
+
+            {/* Uploaded Photos */}
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Uploaded Photos</h3>
+              <div className="grid grid-cols-2 gap-3">
+                {data.photos.map((photo, index) => (
+                  <img
+                    key={index}
+                    src={photo}
+                    alt={`pet-${index}`}
+                    className="w-full h-32 object-cover rounded-lg"
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Video */}
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Home Video</h3>
+              <video controls className="w-full rounded-xl">
+                <source src={data.video} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          {/* Right Side: Info */}
+          <div className="lg:w-2/3">
+            <h2 className="text-3xl font-bold mb-2 text-center lg:text-left">{data.name}</h2>
+            <p className="text-gray-500 text-center lg:text-left mb-4">Age: {data.age}</p>
+
+            <Divider />
+
+            <div className="space-y-4 text-base text-gray-800">
+              <p><FontAwesomeIcon icon={faBriefcase} className="text-pink-500 mr-2" />Occupation: {data.occupation} ({data.workingHours})</p>
+              <p><FontAwesomeIcon icon={faPeopleRoof} className="text-green-500 mr-2" />Family: {data.family}</p>
+              <p><FontAwesomeIcon icon={faHome} className="text-blue-500 mr-2" />Home: {data.homeType}, Outdoor: {data.outdoorSpace}</p>
+              <p><FontAwesomeIcon icon={faPaw} className="text-orange-400 mr-2" />Past Pet Experience: {data.pastPetExperience}</p>
+              <p><FontAwesomeIcon icon={faCircleCheck} className="text-purple-600 mr-2" />Expense Preparedness: {data.petExpensePreparedness}</p>
+              <p><FontAwesomeIcon icon={faPaw} className="text-yellow-600 mr-2" />Pet Size: {data.petSize}, Breed Pref: {data.breedPref}</p>
+              <p><FontAwesomeIcon icon={faQuestionCircle} className="text-red-400 mr-2" />If Relocate: {data.relocationPlan}</p>
+              <p><FontAwesomeIcon icon={faMapLocationDot} className="text-blue-600 mr-2" />Pet stays at: {data.petStayLocation}</p>
+              <p><FontAwesomeIcon icon={faSyringe} className="text-teal-600 mr-2" />Spay/Neuter: {data.spayNeuter}</p>
+              <p><FontAwesomeIcon icon={faInfoCircle} className="text-indigo-500 mr-2" />Home Visits: {data.homeVisitsAgree}</p>
+              <p><FontAwesomeIcon icon={faQuestionCircle} className="text-pink-400 mr-2" />Why Adopt: {data.reasonToAdopt}</p>
+              <p><FontAwesomeIcon icon={faPaw} className="text-gray-600 mr-2" />Other Pets: {data.otherPets}</p>
+              <p><FontAwesomeIcon icon={faInfoCircle} className="text-yellow-600 mr-2" />Pet Care Knowledge: {data.petCareKnowledge}</p>
+              <p><FontAwesomeIcon icon={faSyringe} className="text-red-600 mr-2" />Vaccination Willingness: {data.vaccineWillingness}</p>
+              <p><FontAwesomeIcon icon={faPhoneAlt} className="text-green-600 mr-2" />Emergency Contact: {data.emergencyContact}</p>
+              <p><FontAwesomeIcon icon={faUser} className="text-gray-500 mr-2" />Pet Caretaker in Absence: {data.caretakerInAbsence}</p>
+              <p><FontAwesomeIcon icon={faMapLocationDot} className="text-blue-600 mr-2" />Location: {data.location}</p>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+export default ViewAdopterProfile;
+
+
+///////////////////////////////////////////////////
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// src/pages/PetProfile.tsx
+import React from "react";
+import { Card, Divider, Carousel } from "antd";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { samplePetData } from "../types/pet";
+import samplePetData  from "../types/pet";
+import { useState } from "react";
+import { useSwipeable } from "react-swipeable";
+import TopNav from "../components/TopNav";
+
+const PetProfile: React.FC = () => {
+  const [index, setIndex] = useState(0);
+
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => setIndex((prev) => (prev + 1) % samplePetData.length),
+    onSwipedRight: () =>
+      setIndex((prev) => (prev - 1 + samplePetData.length) % samplePetData.length)
+  });
+
+  const pet = samplePetData[index];
+
+  return (
+    <div className="flex flex-col lg:flex-row gap-6 p-4">
+        <TopNav/>
+    <div className="w-full min-h-screen mt-15 mb-20 p-4 " {...swipeHandlers}>
+      <div className="flex flex-col lg:flex-row gap-4">
+        {/* Image Carousel */}
+        <div className="lg:w-1/3 w-full">
+          <Card className="shadow-md p-0 overflow-hidden">
+            <Carousel autoplay className="rounded-md">
+              {pet.images.map((img: any, idx: any) => (
+                <div key={idx} className="relative">
+                  <img
+                    src={img}
+                    alt={`pet-img-${idx}`}
+                    className="w-full h-100 object-cover rounded-md"
+                  />
+                  <div className="absolute bottom-4 left-4 text-white bg-opacity-50 px-3 py-1 rounded">
+                    <p className="text-lg font-bold">{pet.name}, {pet.age}</p>
+                    <p className="text-sm">{pet.location}</p>
+                  </div>
+                </div>
+              ))}
+            </Carousel>
+          </Card>
+        </div>
+
+        {/* Info Cards */}
+        <div className="lg:w-2/3 w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+          {Object.entries(pet.details).map(([category, items], index) => (
+            <Card
+              key={index}
+              title={
+                <span className="font-bold capitalize text-pink-600">
+                  {category.replace(/([A-Z])/g, " $1")}
+                </span>
+              }
+              className="shadow-md"
+            >
+              {items.map((item: any, idx: any) => (
+                <div key={idx}>
+                  <p className="mb-1">
+                    <FontAwesomeIcon icon={item.icon} className="text-pink-500 mr-2" />
+                    <span className="font-semibold">{item.label}:</span> {item.value}
+                  </p>
+                  {idx !== items.length - 1 && <Divider size='small' />}
+                </div>
+              ))}
+            </Card>
+          ))}
+
+          {/* Video Card */}
+          {pet.videoUrl && (
+            <Card title="Home Video" className="shadow-md col-span-full mb-10">
+              <video controls className="w-full rounded">
+                <source src={pet.videoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+    </div>
+    
+  );
+};
+
+export default PetProfile;
